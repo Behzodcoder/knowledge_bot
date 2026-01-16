@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <title>Mini Knowledge</title>
+  <link rel="stylesheet" href="styles/style.css">
+</head>
+
+<body>
+
+  <div id="app" class="container py-4">
+
+    <!-- Welcome Screen -->
+    <div class="screen" id="welcomeScreen">
+      <div class="text-center mt-5">
+        <h1 class="fw-bold mb-3">Хуш келибсиз!</h1>
+        <p class="text-secondary mb-4">Ўз билимларингизни шуерда оширинг.</p>
+        <button id="startBtn" class="btn btn-primary btn-lg">Бошлаш</button>
+      </div>
+    </div>
+
+    <!-- Home Screen -->
+    <div class="screen" id="homeScreen" style="display:none;">
+      <h2 class="fw-semibold mb-4">Асосий меню</h2>
+    
+      <div class="d-grid gap-3">
+        <button id="materialsBtn" class="btn btn-outline-primary btn-lg">📘 Материаллар</button>
+        <button id="testsBtn" class="btn btn-outline-success btn-lg">📝 Тестлар</button>
+        <button id="settingsBtn" class="btn btn-outline-secondary btn-lg">⚙ Созламалар</button>
+      </div>
+    </div>
+
+    <!-- Materials List -->
+    <div class="screen" id="materials" style="display:none;">
+      <h2 class="fw-semibold mb-3">Материаллар</h2>
+      <div id="materialsList" class="list-group mb-3"></div>
+      <button id="backMaterials" class="btn btn-secondary">⬅ Ортга</button>
+    </div>
+
+    <!-- Tests List -->
+    <div class="screen" id="tests" style="display:none;">
+      <h2 class="fw-semibold mb-3">Тестлар</h2>
+      <div id="testsList" class="list-group mb-3"></div>
+      <button id="backTests" class="btn btn-secondary">⬅ Ортга</button>
+    </div>
+    
+    <div id="testWarningBox" class="hidden" style="text-align:center; padding:20px;">
+      <h3>Диққат!</h3>
+      <p>Бу тест қатъий режимда ўтади. Иловадан чиқиш тестни бекор қилади.</p>
+      <button id="cancelWarningBtn" class="btn btn-secondary" style="margin-right:10px;">Бекор қилиш</button>
+      <button id="confirmWarningBtn" class="btn btn-primary">Бошлаш</button>
+    </div>
+
+    <!-- Test Runner -->
+    <div class="screen" id="testRunner" style="display:none;">
+      <h4 id="testTitle" class="fw-bold mb-3"></h4>
+      <div id="questionCounter" class="fw-semibold mb-2"></div>
+      <p id="testQuestion"></p>
+      <div id="testAnswers" class="d-grid gap-2 my-3"></div>
+      <div id="answerIndicator" class="d-flex flex-wrap gap-1 my-3"></div>
+
+      <div id="timer" class="fw-bold mb-2"></div>
+    
+      <div class="d-flex justify-content-between">
+        <button id="prevQuestionBtn" class="btn btn-outline-secondary">⬅ Олдинги</button>
+        <button id="nextQuestionBtn" class="btn btn-primary">Кейинги ➡</button>
+      </div>
+    </div>
+
+    <!-- Material Viewer -->
+    <div class="screen" id="materialView" style="display:none;">
+      <h4 id="materialTitle" class="fw-bold mb-3"></h4>
+      <div class="border rounded p-3 bg-light mb-3">
+        <p id="materialCard" class="mb-0"></p>
+      </div>
+    
+      <div class="d-flex justify-content-between">
+        <button id="prevCardBtn" class="btn btn-outline-secondary">⬅ Олдинги</button>
+        <button id="nextCardBtn" class="btn btn-primary">Кейинги ➡</button>
+      </div>
+    </div>
+
+    <!-- Finish Screen -->
+    <div class="screen" id="materialFinish" style="display:none;">
+      <div class="text-center mt-5">
+        <h3 class="fw-bold mb-3">Материаллар тугади!</h3>
+        <p class="text-success mb-4">Энди тесларга ўтишингиз мумкин.</p>
+    
+        <div class="d-grid gap-2">
+          <button id="finishToMenu" class="btn btn-secondary" style="display: none;">Менюга</button>
+          <button id="finishToTests" class="btn btn-success">Тестларга ўтиш</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="testResult" class="screen" style="display: none;">
+    <h2 id="resultTitle"></h2>
+    <p id="resultStats"></p>
+    <p id="resultMessage" class="mt-2"></p>
+  
+    <button onclick="showScreen('home')" class="btn btn-primary mt-3">Бош меню</button>
+  </div>
+
+
+  <!-- <script src="scripts/main.js" defer></script> -->
+  <script src="scripts/app.js" defer></script>
+  <script src="scripts/materials.js" defer></script>
+  <script src="scripts/tests.js" defer></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
